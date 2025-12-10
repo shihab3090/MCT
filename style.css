@@ -1,0 +1,468 @@
+/* =========================================
+   FONTS & VARIABLES
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Segoe+UI:wght@400;600&display=swap');
+
+:root {
+  --primary-color: #2a3375; /* Deep Royal Blue (Matches Banner) */
+  --primary-light: #4a5db0; /* Lighter Blue for hovers */
+  --secondary-color: #ff6b35; /* Creative Orange */
+  --text-dark: #222222;
+  --text-light: #555555;
+  --bg-light: #f8f9fa;
+  --white: #ffffff;
+  --border-radius: 12px; /* Softened edges */
+  --transition: 0.3s ease;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Modern soft shadow */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: #fcfcfc;
+}
+
+/* =========================================
+   UTILITIES
+   ========================================= */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.section { padding: 80px 0; }
+.bg-light { background-color: var(--bg-light); }
+
+.section-title {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--secondary-color);
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+.section-subtitle {
+  text-align: center;
+  margin-bottom: 50px;
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+/* Modern Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 35px;
+  text-decoration: none;
+  border-radius: 50px; /* Pill Shape */
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--secondary-color), #ff8c5a);
+  color: var(--white);
+}
+
+.btn-primary:hover { 
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 2px solid var(--white);
+  color: var(--white);
+}
+
+.btn-secondary:hover {
+  background-color: var(--white);
+  color: var(--primary-color);
+}
+
+/* =========================================
+   DEPARTMENT BANNER (Top Bar)
+   ========================================= */
+.department-banner {
+    background: linear-gradient(90deg, #1e255e, #2a3375); /* Gradient for depth */
+    color: #ffffff;
+    padding: 12px 0;
+    text-align: center;
+    width: 100%; /* Changed to Full Width */
+    box-shadow: 0 5px 15px rgba(42, 51, 117, 0.2);
+    position: relative;
+    z-index: 1001; /* Above Header */
+}
+
+.department-banner h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+   HEADER & NAV
+   ========================================= */
+header {
+  background-color: var(--white);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.logo-text h1 { 
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem; 
+    line-height: 1; 
+    margin: 0; 
+    font-weight: 800;
+}
+.logo-text span { 
+    font-size: 0.75rem; 
+    color: var(--text-light); 
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+  position: relative;
+}
+
+/* Nav Link Hover Effect */
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--secondary-color);
+    transition: 0.3s;
+}
+
+.main-nav a:hover { color: var(--secondary-color); }
+.main-nav a:hover::after { width: 100%; }
+
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  cursor: pointer;
+}
+
+/* =========================================
+   HERO SLIDER
+   ========================================= */
+.hero {
+  height: 85vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.hero-slide.active { opacity: 1; z-index: 1; }
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  /* Modern Gradient Overlay */
+  background: linear-gradient(135deg, rgba(42, 51, 117, 0.85), rgba(0, 0, 0, 0.5));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content { position: relative; z-index: 2; color: var(--white); }
+.hero h2 { 
+    font-family: 'Poppins', sans-serif;
+    font-size: 4rem; 
+    margin-bottom: 20px; 
+    line-height: 1.2;
+    font-weight: 700;
+}
+.highlight { color: var(--secondary-color); }
+.hero p { font-size: 1.3rem; margin-bottom: 35px; max-width: 700px; margin-left: auto; margin-right: auto; opacity: 0.9; }
+.hero-btns { display: flex; gap: 20px; justify-content: center; }
+
+/* =========================================
+   INTRO & TICKER
+   ========================================= */
+.intro-section {
+    padding: 60px 0;
+    text-align: center;
+    background: var(--white);
+    border-bottom: 1px solid #f0f0f0;
+}
+.intro-section h2 { 
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-color); 
+    margin-bottom: 20px; 
+}
+.intro-section p { 
+    max-width: 800px; 
+    margin: 0 auto; 
+    color: var(--text-light); 
+    font-size: 1.1rem;
+}
+
+.news-ticker {
+  background-color: var(--primary-color);
+  color: var(--white);
+  display: flex;
+  overflow: hidden;
+  height: 45px;
+  align-items: center;
+  font-size: 0.95rem;
+}
+.ticker-title {
+  background-color: #1e255e;
+  padding: 0 25px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  z-index: 2;
+}
+.ticker-wrap { flex-grow: 1; overflow: hidden; }
+.ticker-move { display: inline-block; white-space: nowrap; animation: ticker 25s linear infinite; }
+.ticker-item { display: inline-block; padding: 0 50px; }
+@keyframes ticker { 0% { transform: translate3d(100%, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+
+/* =========================================
+   CARDS & GRIDS
+   ========================================= */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.about-text h3 { font-family: 'Poppins', sans-serif; color: var(--primary-color); margin-bottom: 15px; }
+
+.about-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+
+/* Modern Card Style */
+.stat-card, .card, .news-card, .faculty-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border: 1px solid rgba(0,0,0,0.03); /* Subtle border */
+}
+
+.stat-card { padding: 30px 20px; text-align: center; }
+.stat-card i { font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 15px; }
+.stat-card h4 { font-family: 'Poppins', sans-serif; font-size: 1.8rem; color: var(--primary-color); font-weight: 700; }
+
+.card-grid, .news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.card:hover, .news-card:hover, .faculty-card:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.news-card { padding: 25px; position: relative; border-left: 4px solid var(--secondary-color); }
+.news-date { color: var(--secondary-color); font-weight: 700; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase; }
+
+.card-header {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  color: var(--white);
+  padding: 20px;
+  display: flex; align-items: center; gap: 15px;
+}
+.card-body { padding: 25px; }
+
+/* =========================================
+   FACULTY CAROUSEL
+   ========================================= */
+.faculty-wrapper { position: relative; overflow: hidden; padding: 20px 0; width: 100%; }
+.faculty-track { display: flex; gap: 30px; width: max-content; padding: 0 10px; }
+
+.faculty-card {
+  text-align: center;
+  min-width: 280px; width: 280px;
+}
+
+.placeholder-img {
+  height: 240px;
+  background-color: #eee;
+  background-size: cover; background-position: top center;
+  border-bottom: 4px solid var(--secondary-color);
+}
+
+.faculty-info { padding: 25px; }
+.faculty-info h3 { font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: var(--primary-color); margin-bottom: 5px; }
+.designation { color: var(--secondary-color); font-weight: 600; display: block; margin-bottom: 8px; font-size: 0.9rem; }
+.qualification { font-size: 0.85rem; color: #777; margin-bottom: 15px; background: #f4f4f4; display: inline-block; padding: 4px 10px; border-radius: 20px; }
+.contact-link { display: inline-block; margin-top: 10px; color: var(--primary-color); font-weight: 600; font-size: 0.85rem; text-decoration: underline; }
+
+/* =========================================
+   COURSES (MODERN TABLE)
+   ========================================= */
+.curriculum-container { display: flex; flex-direction: column; gap: 40px; }
+.semester-block { background: var(--white); padding: 30px; border-radius: var(--border-radius); box-shadow: var(--shadow); }
+.semester-block h3 {
+  margin-bottom: 20px; color: var(--primary-color);
+  font-family: 'Poppins', sans-serif;
+  border-left: 5px solid var(--secondary-color);
+  padding-left: 15px;
+}
+
+.course-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.course-table th { background-color: #f1f3f9; color: var(--primary-color); font-weight: 700; border-bottom: 2px solid #dde1ee; padding: 15px; text-align: left; }
+.course-table td { border-bottom: 1px solid #eee; padding: 15px; vertical-align: middle; }
+.course-desc { display: block; color: var(--text-light); margin-top: 5px; font-size: 0.9rem; }
+
+.load-more-btn-container { text-align: center; margin-top: 20px; }
+
+/* =========================================
+   GALLERY
+   ========================================= */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;
+}
+.gallery-item {
+  position: relative; height: 260px;
+  overflow: hidden; border-radius: var(--border-radius); cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.gallery-thumb {
+  width: 100%; height: 100%;
+  background-size: cover; background-position: center;
+  transition: transform 0.5s ease;
+}
+.gallery-item:hover .gallery-thumb { transform: scale(1.1); }
+.gallery-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); 
+  color: #fff; padding: 20px;
+  transform: translateY(100%); transition: var(--transition); text-align: center;
+}
+.gallery-item:hover .gallery-caption { transform: translateY(0); }
+
+/* =========================================
+   CONTACT
+   ========================================= */
+.contact-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; }
+.contact-info i { 
+    width: 40px; height: 40px; background: rgba(255, 107, 53, 0.1); 
+    border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    color: var(--secondary-color); margin-right: 10px; 
+}
+.map-placeholder {
+  width: 100%; height: 350px; border-radius: var(--border-radius);
+  overflow: hidden; margin-top: 25px; box-shadow: var(--shadow);
+}
+.form-group label { font-weight: 600; color: var(--text-dark); }
+.form-group input, .form-group textarea {
+  width: 100%; padding: 12px; border: 1px solid #ddd;
+  border-radius: var(--border-radius); font-family: inherit; background: #fafafa;
+}
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--secondary-color); background: #fff; }
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+  background-color: #1a1f3d; color: var(--white);
+  padding: 40px 0; margin-top: 60px; text-align: center;
+}
+.social-links a { 
+    color: var(--white); margin: 0 12px; font-size: 1.2rem; 
+    width: 45px; height: 45px; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    transition: var(--transition); 
+}
+.social-links a:hover { background: var(--secondary-color); border-color: var(--secondary-color); transform: translateY(-3px); }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  .main-nav {
+    display: none; position: absolute; top: 80px; left: 0; width: 100%;
+    background-color: var(--white); box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    padding: 20px 0; border-top: 1px solid #eee;
+  }
+  .main-nav.active { display: block; }
+  .main-nav ul { flex-direction: column; align-items: center; gap: 15px; }
+  
+  .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+  .hero h2 { font-size: 2.2rem; }
+  /* Removed width constraints for mobile banner */
+  .department-banner h1 { font-size: 1rem; }
+}
